@@ -1,0 +1,38 @@
+# Данные
+data/
+data_split/
+!data/.gitkeep
+!data_split/.gitkeep
+
+# Веса моделей
+weights/
+*.pt
+*.pth
+*.onnx
+
+# Результаты обучения Ultralytics
+runs/
+*.cache
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# ClearML
+clearml.conf
+mlruns/
