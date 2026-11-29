@@ -4,12 +4,6 @@ data_split/
 !data/.gitkeep
 !data_split/.gitkeep
 
-# Веса моделей
-weights/
-*.pt
-*.pth
-*.onnx
-
 # Результаты обучения Ultralytics
 runs/
 *.cache
