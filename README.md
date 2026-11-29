@@ -35,8 +35,8 @@ curl -F "file=@examples/sign1.jpg" http://localhost:8000/predict
 
 Параметры обучения, графики по эпохам и оценки на тестовой выборке есть в ClearML в проекте `RussianRoadSigns`.
 
-- **Ссылка на проект:** [RussianRoadSigns](https://app.clear.ml/projects)]
-- **ID финального эксперимента:** [ВСТАВЬТЕ ID ЗАДАЧИ]
+- **Ссылка на проект:** [RussianRoadSigns](https://app.clear.ml/projects)
+- **ID финального эксперимента:** 5ff2a03aaa264d51b3f72508369c1bee
 - Во вкладке **Scalars** можно посмотреть графики `mAP50` и лоссы, во вкладке **Artifacts** — финальные веса.
 
 ## Как повторить обучение
@@ -45,7 +45,7 @@ curl -F "file=@examples/sign1.jpg" http://localhost:8000/predict
 
 Пример запуска в Colab:
 
-\```python
+\```
 !python train.py
 \```
 
