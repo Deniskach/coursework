@@ -5,14 +5,37 @@ import json
 import yaml
 from pathlib import Path
 
-
+# --- НАСТРОЙКИ ---
 BASE_DIR = Path("russian-road-signs")
 SPLIT_DIR = Path("data_split")
 NUM_IMAGES = 4000
 SEED = 42
+HF_REPO = "Dognellaf/russian-road-signs"
+
+
+def download_data():
+    """Скачивает только нужную часть датасета, если её нет."""
+    if (BASE_DIR / "images" / "part_00").exists():
+        print("Датасет уже скачан, пропускаем загрузку.")
+        return
+
+    print("Скачиваем датасет с Hugging Face (это может занять время)...")
+    from huggingface_hub import snapshot_download
+
+    snapshot_download(
+        repo_id=HF_REPO,
+        repo_type="dataset",
+        local_dir=BASE_DIR,
+        allow_patterns=["images/part_00/*", "labels/part_00/*", "classes.txt"],
+    )
+    print("Скачивание завершено.")
 
 
 def main():
+    # 1. Скачиваем данные
+    download_data()
+
+    # 2. Разбиваем
     if SPLIT_DIR.exists():
         shutil.rmtree(SPLIT_DIR)
 
@@ -53,7 +76,7 @@ def main():
             shutil.copy(img_path, SPLIT_DIR / "images" / split_name / img_path.name)
             shutil.copy(lbl_path, SPLIT_DIR / "labels" / split_name / lbl_path.name)
 
-    # Сохраняем data.yaml
+    # 3. Сохраняем data.yaml
     classes_file = BASE_DIR / "classes.txt"
     if classes_file.exists():
         with open(classes_file, "r") as f:
@@ -75,6 +98,7 @@ def main():
     print(
         f"Готово! Train: {len(train_pairs)}, Val: {len(val_pairs)}, Test: {len(test_pairs)}"
     )
+    print(f"Файл data.yaml создан в {SPLIT_DIR}")
 
 
 if __name__ == "__main__":

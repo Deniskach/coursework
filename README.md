@@ -45,7 +45,7 @@ curl -F "file=@examples/sign1.jpg" http://localhost:8000/predict
 
 Пример запуска:
 \```
-!python src/train.py
+!python train.py
 \```
 
 Скрипт `prepare_data.py` используется для разбиения данных. Он создаёт файлы `data.yaml` и `split.json`.
