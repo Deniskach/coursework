@@ -6,9 +6,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxcb1 \
     libgl1 \
     libglib2.0-0 \
+    fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
-COPY src/service/requirements.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/service/app.py .

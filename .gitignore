@@ -5,6 +5,9 @@ data_split/
 !data_split/.gitkeep
 
 # Результаты обучения Ultralytics
+weights/
+*.pt
+
 runs/
 *.cache
 
